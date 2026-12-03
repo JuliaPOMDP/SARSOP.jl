@@ -1,16 +1,27 @@
 """
-    SARSOPSolver
+    SARSOPSolver(; fast=false, randomization=false, precision=1e-3,
+        timeout=nothing, memory=nothing, trial_improvement_factor=0.5,
+        policy_interval=nothing, verbose=true,
+        policy_filename="policy.out", pomdp_filename="model.pomdpx")
 
-Base solver type for SARSOP. Contains an options dictionary with the following entries:
+Solver that runs the `pomdpsol` binary from SARSOP on a POMDP (or MOMDP)
+and returns an `AlphaVectorPolicy`. The keyword arguments are passed to
+`pomdpsol` as command-line options (e.g. `trial_improvement_factor`
+becomes `--trial-improvement-factor`); options set to `nothing` are omitted,
+leaving the `pomdpsol` default in place.
 
-* 'fast': use fast (but very picky) alternate parser for .pomdp files
-* 'randomization': turn on randomization for the sampling algorithm
-* 'precision': run ends when target precision is reached
-* 'timeout':  [sec] If running time exceeds the specified value, pomdpsol writes out a policy and terminates
-* 'memory': [MB] If memory usage exceeds the specified value, pomdpsol writes out a policy and terminates
-* 'trial-improvement-factor': terminates when the gap between bounds reaches this value
-* 'policy-interval':  the time interval between two consecutive write-out of policy files
-* `verbose`: [true/false] whether to print output from the solver. Default: true
+# Keyword Arguments
+
+- `fast::Bool = false`: use the fast (but very picky) alternate parser for `.pomdp` files.
+- `randomization::Bool = false`: turn on randomization in the sampling algorithm.
+- `precision::Float64 = 1e-3`: run ends when the target precision is reached.
+- `timeout::Union{Nothing, Float64} = nothing`: time limit in seconds; if the running time exceeds this value, `pomdpsol` writes out a policy and terminates.
+- `memory::Union{Nothing, Float64} = nothing`: memory limit in MB; if memory usage exceeds this value, `pomdpsol` writes out a policy and terminates.
+- `trial_improvement_factor::Float64 = 0.5`: terminate when the gap between the upper and lower bounds reaches this value.
+- `policy_interval::Union{Nothing, Float64} = nothing`: time interval in seconds between two consecutive write-outs of policy files.
+- `verbose::Bool = true`: print output from the solver.
+- `policy_filename::String = "policy.out"`: file the solved policy is written to.
+- `pomdp_filename::String = "model.pomdpx"`: file the POMDP model is written to before solving.
 """
 @with_kw mutable struct SARSOPSolver <: Solver
     fast::Bool = false 
