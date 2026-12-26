@@ -49,6 +49,8 @@ end
     momdp_policy = solve(solver, rocksample_momdp)
 end
 
+include("terminal_momdp.jl")
+
 @testset "Simulator" begin 
     simulator = SARSOPSimulator(sim_len=5, sim_num=5, fast=true, srand = 1)
     simulate(simulator)
