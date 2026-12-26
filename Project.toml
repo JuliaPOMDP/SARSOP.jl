@@ -1,7 +1,7 @@
 name = "SARSOP"
 uuid = "cef570c6-3a94-5604-96b7-1a5e143043f2"
 repo = "https://github.com/JuliaPOMDP/SARSOP.jl"
-version = "0.6.0"
+version = "0.6.1"
 
 [deps]
 MOMDPs = "77fc6e33-3f81-4304-8123-5a68e6b3eeb4"
@@ -13,10 +13,10 @@ Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
 SARSOP_jll = "e478675d-f996-546e-baa1-da59d9de2062"
 
 [compat]
-MOMDPs = "0.1"
+MOMDPs = "0.1, 0.2"
 POMDPLinter = "0.1"
 POMDPTools = "1"
-POMDPXFiles = "0.3.1"
+POMDPXFiles = "0.3.2"
 POMDPs = "1"
 Parameters = "0.12"
 SARSOP_jll = "0.96"
