@@ -4,8 +4,9 @@
         policy_interval=nothing, verbose=true,
         policy_filename="policy.out", pomdp_filename="model.pomdpx")
 
-Solver that runs the `pomdpsol` binary from SARSOP on a POMDP (or MOMDP)
-and returns an `AlphaVectorPolicy`. The keyword arguments are passed to
+Solver that runs the `pomdpsol` binary from SARSOP. Solving a `POMDP`
+returns an `AlphaVectorPolicy`, and solving a `MOMDP` returns a
+`MOMDPAlphaVectorPolicy`. The keyword arguments are passed to
 `pomdpsol` as command-line options (e.g. `trial_improvement_factor`
 becomes `--trial-improvement-factor`); options set to `nothing` are omitted,
 leaving the `pomdpsol` default in place.
@@ -17,7 +18,7 @@ leaving the `pomdpsol` default in place.
 - `precision::Float64 = 1e-3`: run ends when the target precision is reached.
 - `timeout::Union{Nothing, Float64} = nothing`: time limit in seconds; if the running time exceeds this value, `pomdpsol` writes out a policy and terminates.
 - `memory::Union{Nothing, Float64} = nothing`: memory limit in MB; if memory usage exceeds this value, `pomdpsol` writes out a policy and terminates.
-- `trial_improvement_factor::Float64 = 0.5`: terminate when the gap between the upper and lower bounds reaches this value.
+- `trial_improvement_factor::Float64 = 0.5`: a sampling trial terminates at a belief when the gap between its upper and lower bounds is this fraction of the current precision at the initial belief.
 - `policy_interval::Union{Nothing, Float64} = nothing`: time interval in seconds between two consecutive write-outs of policy files.
 - `verbose::Bool = true`: print output from the solver.
 - `policy_filename::String = "policy.out"`: file the solved policy is written to.
