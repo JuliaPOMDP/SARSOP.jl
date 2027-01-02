@@ -11,6 +11,7 @@ using LinearAlgebra
 using StaticArrays: SVector, MVector
 
 using Test
+using Markdown
 
 using SARSOP: evaluate # to avoid ambiguity
 
@@ -80,4 +81,14 @@ end
 
 @testset "Issue #40" begin
     include("cancer.jl")
+end
+
+@testset "Issue #70" begin
+    # The SARSOPSolver docstring must name every keyword argument, using
+    # the Julia names (e.g. `trial_improvement_factor`), including the
+    # file-name options that were previously undocumented.
+    doc = sprint(show, MIME("text/plain"), @doc SARSOPSolver)
+    for field in fieldnames(SARSOPSolver)
+        @test occursin(string(field), doc)
+    end
 end
