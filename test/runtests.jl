@@ -89,6 +89,4 @@ end
     for field in fieldnames(SARSOPSolver)
         @test occursin(string(field), doc)
     end
-    @test occursin("policy_filename", doc)
-    @test occursin("pomdp_filename", doc)
 end
